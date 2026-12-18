@@ -121,33 +121,47 @@ erDiagram
     USERS ||--o{ SUPPORT_MESSAGES : writes
     SIGNALS ||--o{ SIGNAL_UPDATES : has
 
-    USERS { string id PK
-            string email
-            string country }
-    REFRESH_TOKENS { string token_hash
-                     string family_id
-                     bool revoked
-                     datetime expires_at }
-    EXCHANGE_CONNECTIONS { string exchange
-                           string environment "live or demo"
-                           bool spot_enabled
-                           bool futures_enabled }
-    SUBSCRIPTIONS { string provider "stripe, apple, google"
-                    string provider_sub_id
-                    string plan
-                    string status
-                    datetime current_period_end }
-    WEBHOOK_EVENTS { string provider
-                     string event_id "unique with provider"
-                     string event_type }
-    ACCEPTANCES { string doc_type
-                  string doc_version
-                  datetime created_at }
-    TEMPLATE_ACTIVATIONS { string template
-                           string symbol
-                           decimal capital_usdt
-                           string status "active or stopped"
-                           datetime activated_at }
+    USERS {
+        string id PK
+        string email
+        string country
+    }
+    REFRESH_TOKENS {
+        string token_hash
+        string family_id
+        bool revoked
+        datetime expires_at
+    }
+    EXCHANGE_CONNECTIONS {
+        string exchange
+        string environment "live or demo"
+        bool spot_enabled
+        bool futures_enabled
+    }
+    SUBSCRIPTIONS {
+        string provider "stripe, apple, google"
+        string provider_sub_id
+        string plan
+        string status
+        datetime current_period_end
+    }
+    WEBHOOK_EVENTS {
+        string provider
+        string event_id "unique with provider"
+        string event_type
+    }
+    ACCEPTANCES {
+        string doc_type
+        string doc_version
+        datetime created_at
+    }
+    TEMPLATE_ACTIVATIONS {
+        string template
+        string symbol
+        decimal capital_usdt
+        string status "active or stopped"
+        datetime activated_at
+    }
 ```
 
 Other tables: `otp_codes`, `user_events`, `beta_invites`, `audit_log`, `signals`, `signal_updates`.
